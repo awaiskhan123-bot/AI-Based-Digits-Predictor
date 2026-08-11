@@ -1,0 +1,16 @@
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.env
+*.env
+secrete.env
+.ipynb_checkpoints/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db

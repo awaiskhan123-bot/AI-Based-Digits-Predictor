@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DeepVision | CNN Character Recognition</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">🧠</span>
+            <span>DeepVision</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#predict">Predict</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#performance">Performance</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <main>
+
+        <section
+            id="home"
+            class="hero"
+        >
+
+            <div class="hero-content">
+
+                <span class="badge">
+                    CNN POWERED AI
+                </span>
+
+                <h1>
+                    Multi-Character
+                    <span>Handwriting Recognition</span>
+                </h1>
+
+                <p>
+                    An intelligent handwriting recognition system that
+                    reads multiple digits and letters at once, powered
+                    by custom Convolutional Neural Networks.
+                </p>
+
+                <a
+                    href="#predict"
+                    class="primary-button"
+                >
+                    Try the AI →
+                </a>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="neural-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Deep Learning Vision
+                </h3>
+
+                <p>
+                    TensorFlow + Keras CNN
+                </p>
+
+                <div class="accuracy-badge">
+                    99.25% Test Accuracy
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PREDICTION SECTION
+        ====================================== -->
+
+        <section
+            id="predict"
+            class="section"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    AI PREDICTOR
+                </span>
+
+                <h2>
+                    Recognize Digits &amp; Letters
+                </h2>
+
+                <p>
+                    Draw one or more digits and letters and let our
+                    CNNs classify each one, left to right.
+                </p>
+
+            </div>
+
+
+            <div class="prediction-container">
+
+
+                <!-- DRAWING AREA -->
+
+                <div class="drawing-card">
+
+                    <h3>
+                        Draw Your Digits &amp; Letters
+                    </h3>
+
+                    <p>
+                        Use your mouse or touchscreen to draw one or
+                        more characters, spaced apart on the canvas.
+                    </p>
+
+                    <div class="canvas-wrapper">
+
+                        <canvas
+                            id="drawingCanvas"
+                            width="280"
+                            height="280"
+                        ></canvas>
+
+                    </div>
+
+
+                    <div class="drawing-buttons">
+
+                        <button
+                            id="predictButton"
+                            class="primary-button"
+                        >
+                            Recognize
+                        </button>
+
+                        <button
+                            id="clearButton"
+                            class="secondary-button"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT AREA -->
+
+                <div class="result-card">
+
+                    <span class="result-label">
+                        CNN PREDICTION
+                    </span>
+
+                    <div id="predictionResult" class="prediction-number">
+                        —
+                    </div>
+
+                    <div id="digitResults" class="digit-results"></div>
+
+                    <div
+                        id="confidenceResult"
+                        class="confidence"
+                    >
+                        Draw a digit or letter to begin
+                    </div>
+
+
+                    <div class="confidence-bar">
+
+                        <div
+                            id="confidenceFill"
+                            class="confidence-fill"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="result-message">
+
+                        <span>🤖</span>
+
+                        <p id="resultMessage">
+                            Your prediction will
+                            appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MODEL ARCHITECTURE
+        ====================================== -->
+
+        <section
+            id="architecture"
+            class="section architecture-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    DEEP LEARNING MODEL
+                </span>
+
+                <h2>
+                    CNN Architecture
+                </h2>
+
+                <p>
+                    Two custom convolutional neural networks — one
+                    trained on digits, one trained on letters — share
+                    the same architecture and pipeline.
+                </p>
+
+            </div>
+
+
+            <div class="architecture-container">
+
+                <div class="architecture-step">
+                    <span>01</span>
+                    <h3>Input</h3>
+                    <p>28 × 28 × 1</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step">
+                    <span>02</span>
+                    <h3>Conv2D</h3>
+                    <p>32 Filters</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step">
+                    <span>03</span>
+                    <h3>Max Pooling</h3>
+                    <p>2 × 2</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step">
+                    <span>04</span>
+                    <h3>Conv2D</h3>
+                    <p>64 Filters</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step">
+                    <span>05</span>
+                    <h3>Conv2D</h3>
+                    <p>128 Filters</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step">
+                    <span>06</span>
+                    <h3>Dense</h3>
+                    <p>128 Units</p>
+                </div>
+
+                <div class="architecture-arrow">
+                    →
+                </div>
+
+                <div class="architecture-step output-step">
+                    <span>07</span>
+                    <h3>Output</h3>
+                    <p>10 or 26 Classes</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PERFORMANCE
+        ====================================== -->
+
+        <section
+            id="performance"
+            class="section"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    MODEL PERFORMANCE
+                </span>
+
+                <h2>
+                    Performance Overview
+                </h2>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        🎯
+                    </span>
+
+                    <h3>
+                        99.25%
+                    </h3>
+
+                    <p>
+                        Test Accuracy
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        🧪
+                    </span>
+
+                    <h3>
+                        10,000
+                    </h3>
+
+                    <p>
+                        Test Images
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        🔢
+                    </span>
+
+                    <h3>
+                        36
+                    </h3>
+
+                    <p>
+                        Classes (0–9, A–Z)
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">
+                        ❌
+                    </span>
+
+                    <h3>
+                        75
+                    </h3>
+
+                    <p>
+                        Misclassified
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="performance-images">
+
+                <div class="chart-card">
+
+                    <h3>
+                        Training vs Validation Accuracy
+                    </h3>
+
+                    <img
+                        src="../results/accuracy_curve.png"
+                        alt="Accuracy Curve"
+                    >
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>
+                        Training vs Validation Loss
+                    </h3>
+
+                    <img
+                        src="../results/loss_curve.png"
+                        alt="Loss Curve"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="logo">
+            🧠 DeepVision
+        </div>
+
+        <p>
+            Multi-Character Digit &amp; Letter Recognition using CNN
+        </p>
+
+        <p>
+            Built with HTML • CSS • JavaScript • Python • TensorFlow
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
